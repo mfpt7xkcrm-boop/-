@@ -7,7 +7,7 @@
 
 <meta
 name="viewport"
-content="width=device-width,initial-scale=1">
+content="width=device-width, initial-scale=1.0">
 
 <title>
 Hirokaka Playing Card Maker
@@ -23,35 +23,59 @@ font-family:"Yu Gothic",sans-serif;
 }
 
 body{
+
 margin:0;
+
 background:
 linear-gradient(
 135deg,
 #0f172a,
 #1e293b
 );
+
 color:white;
+
 overflow-x:hidden;
+
 }
 
 .header{
+
 height:70px;
+
 background:#020617;
+
 display:flex;
+
 justify-content:center;
+
 align-items:center;
-font-size:30px;
+
+font-size:32px;
+
 font-weight:bold;
+
 color:#38bdf8;
+
 letter-spacing:2px;
+
+box-shadow:
+0 0 20px rgba(0,0,0,.4);
+
 }
 
 .wrap{
+
 display:flex;
+
 flex-wrap:wrap;
-gap:30px;
+
 justify-content:center;
+
+gap:30px;
+
 padding:30px;
+
 }
 
 .panel{
@@ -68,17 +92,26 @@ border-radius:24px;
 backdrop-filter:blur(10px);
 
 box-shadow:
-0 0 20px rgba(0,0,0,.3);
+0 0 25px rgba(0,0,0,.3);
 
 }
 
 .panel h2{
+
 margin-top:0;
+
 font-size:28px;
+
 }
 
 label{
+
+display:block;
+
+margin-bottom:6px;
+
 font-weight:bold;
+
 }
 
 input,
@@ -88,12 +121,11 @@ width:100%;
 
 padding:14px;
 
-margin-top:8px;
 margin-bottom:20px;
 
 border:none;
 
-border-radius:12px;
+border-radius:14px;
 
 font-size:18px;
 
@@ -109,30 +141,36 @@ padding:16px;
 
 border:none;
 
-border-radius:14px;
+border-radius:16px;
 
 font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
 
 background:#38bdf8;
 
 color:white;
-
-cursor:pointer;
-
-font-weight:bold;
 
 transition:.2s;
 
 }
 
 button:hover{
+
 transform:scale(1.02);
+
 }
 
 .card-wrap{
+
 display:flex;
+
 justify-content:center;
+
 align-items:center;
+
 }
 
 .card{
@@ -149,89 +187,7 @@ position:relative;
 overflow:hidden;
 
 box-shadow:
-0 0 30px rgba(0,0,0,.5);
-
-transition:.2s;
-
-}
-
-.center{
-
-position:absolute;
-
-top:50%;
-left:50%;
-
-transform:
-translate(-50%,-50%);
-
-font-size:130px;
-
-font-weight:bold;
-
-z-index:2;
-
-}
-
-.top{
-
-position:absolute;
-
-top:18px;
-left:20px;
-
-font-size:42px;
-
-font-weight:bold;
-
-text-align:center;
-
-z-index:2;
-
-}
-
-.bottom{
-
-position:absolute;
-
-bottom:18px;
-right:20px;
-
-font-size:42px;
-
-font-weight:bold;
-
-text-align:center;
-
-transform:rotate(180deg);
-
-z-index:2;
-
-}
-
-.small{
-font-size:26px;
-}
-
-.credit{
-
-position:absolute;
-
-bottom:50%;
-left:50%;
-
-transform:
-translate(-50%,50%);
-
-font-size:14px;
-
-opacity:.12;
-
-font-weight:bold;
-
-letter-spacing:1px;
-
-z-index:1;
+0 0 35px rgba(0,0,0,.5);
 
 }
 
@@ -318,6 +274,92 @@ background-size:45px;
 
 }
 
+.top{
+
+position:absolute;
+
+top:18px;
+left:20px;
+
+font-size:42px;
+
+font-weight:bold;
+
+text-align:center;
+
+z-index:2;
+
+line-height:1.1;
+
+}
+
+.bottom{
+
+position:absolute;
+
+bottom:18px;
+right:20px;
+
+font-size:42px;
+
+font-weight:bold;
+
+text-align:center;
+
+transform:rotate(180deg);
+
+z-index:2;
+
+line-height:1.1;
+
+}
+
+.center{
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:
+translate(-50%,-50%);
+
+font-size:130px;
+
+font-weight:bold;
+
+z-index:2;
+
+}
+
+.small{
+
+font-size:26px;
+
+}
+
+.credit{
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:
+translate(-50%,-50%);
+
+font-size:14px;
+
+opacity:.10;
+
+font-weight:bold;
+
+letter-spacing:2px;
+
+z-index:1;
+
+}
+
 </style>
 
 </head>
@@ -345,7 +387,7 @@ id="symbolInput"
 value="★">
 
 <label>
-数字・アルファベット
+数字・文字
 </label>
 
 <input
@@ -507,51 +549,51 @@ Hirokakapresents
 
 <script>
 
-const symbolInput=
+const symbolInput =
 document.getElementById(
 "symbolInput"
 )
 
-const numberInput=
+const numberInput =
 document.getElementById(
 "numberInput"
 )
 
-const textColor=
+const textColor =
 document.getElementById(
 "textColor"
 )
 
-const bgColor=
+const bgColor =
 document.getElementById(
 "bgColor"
 )
 
-const patternSelect=
+const patternSelect =
 document.getElementById(
 "patternSelect"
 )
 
 function updateCard(){
 
-const symbol=
+const symbol =
 symbolInput.value
 
-const number=
+const number =
 numberInput.value
 
 document
 .getElementById(
 "centerText"
 )
-.innerHTML=
+.innerHTML =
 symbol
 
 document
 .getElementById(
 "topText"
 )
-.innerHTML=
+.innerHTML =
 `
 ${number}
 <br>
@@ -564,7 +606,7 @@ document
 .getElementById(
 "bottomText"
 )
-.innerHTML=
+.innerHTML =
 `
 ${number}
 <br>
@@ -573,61 +615,75 @@ ${symbol}
 </span>
 `
 
-const card=
+const card =
 document.getElementById(
 "card"
 )
 
-card.style.color=
+card.style.color =
 textColor.value
 
-card.style.background=
+card.style.background =
 bgColor.value
 
-const pattern=
+const pattern =
 document.getElementById(
 "pattern"
 )
 
-pattern.className=
+pattern.className =
 "pattern " +
 patternSelect.value
 
-pattern.style.color=
+pattern.style.color =
 textColor.value
 
 }
 
-symbolInput.oninput=
+symbolInput.oninput =
 updateCard
 
-numberInput.oninput=
+numberInput.oninput =
 updateCard
 
-textColor.onchange=
+textColor.onchange =
 updateCard
 
-bgColor.onchange=
+bgColor.onchange =
 updateCard
 
-patternSelect.onchange=
+patternSelect.onchange =
 updateCard
 
 function downloadCard(){
 
 html2canvas(
-document.getElementById(
-"card"
-)
+document.getElementById("card"),
+{
+backgroundColor:null,
+useCORS:true
+}
 ).then(canvas=>{
 
 const image =
-canvas.toDataURL("image/png")
+canvas.toDataURL(
+"image/png"
+)
 
-const newTab =
-window.open()
+const win =
+window.open("")
 
-newTab.document.write(`
+win.document.write(`
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>
+カード保存
+</title>
 
 <style>
 
@@ -658,9 +714,39 @@ box-shadow:
 
 }
 
+.text{
+
+position:fixed;
+
+top:20px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+color:white;
+
+font-size:18px;
+
+font-family:sans-serif;
+
+}
+
 </style>
 
+</head>
+
+<body>
+
+<div class="text">
+画像長押し → 「写真に保存」
+</div>
+
 <img src="${image}">
+
+</body>
+
+</html>
 
 `)
 
